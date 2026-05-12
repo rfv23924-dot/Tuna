@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaman Sayacı</title>
+    <style>
+        body {
+            background-color: #fff5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+            width: 350px;
+        }
+        h1 { color: #ff8b94; font-size: 1.2rem; margin-bottom: 30px; }
+        
+        /* Sayaç Alanı */
+        #counter { display: none; margin-bottom: 20px; }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+        .box {
+            background: #fffafa;
+            padding: 10px;
+            border-radius: 15px;
+            border: 1px solid #ffe4e1;
+        }
+        .val { display: block; font-weight: bold; color: #ff8b94; font-size: 1.4rem; }
+        .lab { font-size: 0.7rem; color: #aaa; text-transform: uppercase; }
+
+        /* Buton */
+        #btn {
+            background: #ffb7b2;
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255,183,178,0.4);
+            transition: 0.3s;
+            width: 100%;
+        }
+        #btn:hover { background: #ff9a9e; transform: scale(1.02); }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1 id="txt">O 12 Ekim 2025 Tarihinden bu yana...</h1>
+    
+    <div id="counter">
+        <div class="grid">
+            <div class="box"><span class="val" id="y">0</span><span class="lab">Yıl</span></div>
+            <div class="box"><span class="val" id="mo">0</span><span class="lab">Ay</span></div>
+            <div class="box"><span class="val" id="d">0</span><span class="lab">Gün</span></div>
+            <div class="box"><span class="val" id="h">0</span><span class="lab">Saat</span></div>
+            <div class="box"><span class="val" id="m">0</span><span class="lab">Dakika</span></div>
+            <div class="box"><span class="val" id="s">0</span><span class="lab">Saniye</span></div>
+        </div>
+    </div>
+
+    <button id="btn" onclick="baslat()">Zamanı Gör </button>
+</div>
+
+<script>
+    function baslat() {
+        document.getElementById('btn').style.display = 'none';
+        document.getElementById('counter').style.display = 'block';
+        
+        const hedef = new Date('2025-10-12T11:25:00');
+
+        setInterval(() => {
+            const simdi = new Date();
+            let fark = simdi - hedef;
+
+            let yil = simdi.getFullYear() - hedef.getFullYear();
+            let ay = simdi.getMonth() - hedef.getMonth();
+            let gun = simdi.getDate() - hedef.getDate();
+            let saat = simdi.getHours() - hedef.getHours();
+            let dak = simdi.getMinutes() - hedef.getMinutes();
+            let san = simdi.getSeconds() - hedef.getSeconds();
+
+            if (san < 0) { san += 60; dak--; }
+            if (dak < 0) { dak += 60; saat--; }
+            if (saat < 0) { saat += 24; gun--; }
+            if (gun < 0) {
+                const gecenAyinSonu = new Date(simdi.getFullYear(), simdi.getMonth(), 0).getDate();
+                gun += gecenAyinSonu;
+                ay--;
+            }
+            if (ay < 0) { ay += 12; yil--; }
+
+            document.getElementById('y').innerText = yil;
+            document.getElementById('mo').innerText = ay;
+            document.getElementById('d').innerText = gun;
+            document.getElementById('h').innerText = saat;
+            document.getElementById('m').innerText = dak;
+            document.getElementById('s').innerText = san;
+        }, 1000);
+    }
+</script>
+</body>
+</html>
